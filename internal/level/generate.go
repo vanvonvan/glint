@@ -54,18 +54,22 @@ func Endless(d Difficulty, n int) *Level {
 	return l
 }
 
-// Daily makes the puzzle for a date, the same one for everybody. It grows
+// DailyDifficulty returns how hard the puzzle of a date is. The week grows
 // harder from Monday to Sunday.
-func Daily(date time.Time) *Level {
-	y, m, d := date.Date()
-	diff := Gentle
+func DailyDifficulty(date time.Time) Difficulty {
 	switch date.Weekday() {
 	case time.Wednesday, time.Thursday, time.Friday:
-		diff = Tricky
+		return Tricky
 	case time.Saturday, time.Sunday:
-		diff = Fiendish
+		return Fiendish
 	}
-	l := Generate(recipes[diff], uint64(0xda)<<56|uint64(y*10000+int(m)*100+d))
+	return Gentle
+}
+
+// Daily makes the puzzle for a date, the same one for everybody.
+func Daily(date time.Time) *Level {
+	y, m, d := date.Date()
+	l := Generate(recipes[DailyDifficulty(date)], uint64(0xda)<<56|uint64(y*10000+int(m)*100+d))
 	l.Name = date.Format("Monday 2 January")
 	return l
 }

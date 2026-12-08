@@ -312,7 +312,7 @@ par: 2
 w> .. pp m\ ..
 .. .. .. m/ *g
 
-name: Left, right, straight on
+name: Straight on
 par: 3
 .. m/ .. .. ##
 .. .. .. m\ ..

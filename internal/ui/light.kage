@@ -1,0 +1,25 @@
+//kage:unit pixels
+
+package main
+
+// Draws one stretch of light as a glowing capsule.
+//   custom.x, custom.y  position along and across the beam, in pixels
+//   custom.z            length of the beam
+//   custom.w            size of a board cell
+func Fragment(dst vec4, src vec2, clr vec4, custom vec4) vec4 {
+	along := custom.x - clamp(custom.x, 0, custom.z)
+	d := length(vec2(along, custom.y)) / custom.w
+
+	core := 1 - smoothstep(0.022, 0.042, d)
+	hot := 1 - smoothstep(0.004, 0.030, d)
+	near := exp(-d * d * 130)
+	far := exp(-d * 7.5) * (1 - smoothstep(0.55, 0.9, d))
+
+	// Without alpha only the halo is drawn, for crystals and other soft lights.
+	rgb := clr.rgb*(core*0.75*step(0.001, clr.a)+near*0.50+far*0.26) + mix(clr.rgb, vec3(1), 0.75)*hot*0.55*clr.a
+	// A little noise hides the steps between dark shades.
+	n := fract(sin(dot(floor(dst.xy), vec2(12.9898, 78.233)))*43758.5453) - 0.5
+	rgb = max(rgb+n*step(0.004, max(rgb.r, max(rgb.g, rgb.b)))/200, vec3(0))
+	rgb = min(rgb, vec3(1))
+	return vec4(rgb, max(rgb.r, max(rgb.g, rgb.b)))
+}

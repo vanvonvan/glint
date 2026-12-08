@@ -135,6 +135,13 @@ func (s *Store) Save() error {
 	return os.Rename(tmp, s.path)
 }
 
+// Reset forgets all progress but keeps the settings.
+func (s *Store) Reset() {
+	keep := s.Settings
+	s.Data = fresh("").Data
+	s.Settings = keep
+}
+
 // better keeps the most stars and, separately, the fewest moves.
 func better(old, r Result) Result {
 	if old.Moves == 0 {

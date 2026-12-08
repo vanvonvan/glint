@@ -94,7 +94,7 @@ w> .. pp .. *g
 .. .. .. .. ..
 .. .. m/ .. *b
 `},
-		names: []string{"Woolsthorpe", "Spectrum", "Left, right, straight on", "Soap bubble", "Put it back together", "Oil on water", "Opticks"},
+		names: []string{"Woolsthorpe", "Spectrum", "Straight on", "Soap bubble", "Put it back together", "Oil on water", "Opticks"},
 		first: level.Recipe{Size: 5, Emitters: 1, White: true, Mirrors: 4, Prisms: 1, Crystals: 2, Decoys: 1, Walls: 1, MinPar: 2, MaxPar: 4, MaxPaths: 2, MinWork: 8, MaxWork: 4000},
 		last:  level.Recipe{Size: 7, Emitters: 2, White: true, Mirrors: 8, Splitters: 1, Prisms: 2, Crystals: 3, Mixed: 1, Decoys: 2, Walls: 3, Bolted: 1, MinPar: 5, MaxPar: 8, MaxPaths: 1, MinWork: 60, MaxWork: 12000},
 	},

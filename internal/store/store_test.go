@@ -198,3 +198,19 @@ func TestPath(t *testing.T) {
 		t.Errorf("%s, %v", p, err)
 	}
 }
+
+func TestReset(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "progress.json")
+	s := open(t, path)
+	s.FinishJourney(0, 0, Result{3, 1})
+	s.FinishDaily(day(1), Result{3, 1})
+	s.Endless[1], s.Settings.Volume = 5, 2
+	s.Reset()
+	if err := s.Save(); err != nil {
+		t.Fatal(err)
+	}
+	s = open(t, path)
+	if len(s.Journey) != 0 || len(s.Daily) != 0 || s.Endless != [3]int{} || s.Settings.Volume != 2 {
+		t.Errorf("after a reset: %+v", s.Data)
+	}
+}

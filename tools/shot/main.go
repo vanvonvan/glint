@@ -2,6 +2,7 @@
 //
 //	go run ./tools/shot -out assets            all scenes
 //	go run ./tools/shot -out /tmp title win    just these
+//	go run ./tools/shot -out assets -art       the icon, banner and social preview
 package main
 
 import (
@@ -106,6 +107,7 @@ type host struct {
 	out  string
 	w, h int
 	only []string
+	art  bool
 	err  error
 }
 
@@ -128,20 +130,38 @@ func (h *host) shoot(sc scene) error {
 	if err := sc.run(ui.Script{G: g}); err != nil {
 		return fmt.Errorf("%s: %w", sc.name, err)
 	}
-	img := ebiten.NewImage(h.w, h.h)
+	return h.save(sc.name, h.w, h.h, g.Draw)
+}
+
+func (h *host) save(name string, width, height int, draw func(*ebiten.Image)) error {
+	img := ebiten.NewImage(width, height)
 	defer img.Deallocate()
-	g.Draw(img)
+	draw(img)
 	pix := image.NewRGBA(img.Bounds())
 	img.ReadPixels(pix.Pix)
-	f, err := os.Create(filepath.Join(h.out, sc.name+".png"))
+	f, err := os.Create(filepath.Join(h.out, name+".png"))
 	if err != nil {
 		return err
 	}
-	defer f.Close()
-	return png.Encode(f, pix)
+	if err := png.Encode(f, pix); err != nil {
+		return err
+	}
+	return f.Close()
+}
+
+func (h *host) paintArt() error {
+	return steps(
+		func() error { return h.save("icon", 1024, 1024, ui.PaintIcon) },
+		func() error { return h.save("banner", 2400, 720, ui.PaintBanner) },
+		func() error { return h.save("social-preview", 1280, 640, ui.PaintBanner) },
+	)
 }
 
 func (h *host) Update() error {
+	if h.art {
+		h.err = h.paintArt()
+		return ebiten.Termination
+	}
 	for _, sc := range scenes() {
 		if len(h.only) > 0 && !slices.Contains(h.only, sc.name) {
 			continue
@@ -160,6 +180,7 @@ func main() {
 	flag.StringVar(&h.out, "out", "assets", "folder for the pictures")
 	flag.IntVar(&h.w, "w", 1920, "width in pixels")
 	flag.IntVar(&h.h, "h", 1200, "height in pixels")
+	flag.BoolVar(&h.art, "art", false, "paint the icon, banner and social preview instead")
 	flag.Parse()
 	h.only = flag.Args()
 	ebiten.SetWindowVisible(false)

@@ -138,12 +138,12 @@ func (g *Game) chime(v *boardView, cell int) {
 // ---- Journey ----
 
 type journey struct {
-	chapter int
-	boards  map[int]*boardView
+	chapter  int
+	pictures map[int]*picture
 }
 
 func newJourney(g *Game) *journey {
-	j := &journey{boards: map[int]*boardView{}}
+	j := &journey{pictures: map[int]*picture{}}
 	for c, ch := range g.chapters { // open where there's something left to do
 		if n, _ := g.store.ChapterSolved(c, len(ch.Levels)); g.store.Unlocked(c, len(ch.Levels)) {
 			j.chapter = c
@@ -237,8 +237,13 @@ func (j *journey) drawTile(g *Game, c *canvas, w widget, i int, hot float64, foc
 	}
 	// A solved level shows its solution, lit up.
 	key := (j.chapter*100+i)*2 + min(1, res.Stars)
-	v := j.boards[key]
-	if v == nil {
+	pic := j.pictures[key]
+	if pic == nil {
+		pic = &picture{}
+		j.pictures[key] = pic
+	}
+	var v *boardView
+	if pic.stale(c) {
 		b := l.Board.Clone()
 		if res.Stars > 0 {
 			sol, _ := level.Solve(b, 1)
@@ -248,10 +253,8 @@ func (j *journey) drawTile(g *Game, c *canvas, w widget, i int, hot float64, foc
 		}
 		v = newBoardView(b, b.Trace(), true)
 		v.settle()
-		j.boards[key] = v
 	}
-	v.place(w.x+w.w/2, w.y+w.w/2, w.w-18)
-	v.draw(c)
+	pic.draw(c, v, w.x+w.w/2, w.y+w.w/2, w.w-18)
 	y := w.y + w.w + 12
 	for _, line := range textLines(l.Name, w.w-8, 14.5, sans) {
 		c.text(line, w.x+w.w/2, y, 14.5, sans, center, chalk)

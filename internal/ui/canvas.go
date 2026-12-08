@@ -2,6 +2,7 @@ package ui
 
 import (
 	_ "embed"
+	"image"
 	"image/color"
 	"math"
 	"strings"
@@ -238,10 +239,21 @@ func (g *glow) flush(c *canvas) {
 		}
 		g.layer = ebiten.NewImage(size.Dx(), size.Dy())
 	}
-	g.layer.Clear()
-	g.layer.DrawTrianglesShader32(g.verts, g.index, g.shader, &ebiten.DrawTrianglesShaderOptions{Blend: brightest})
-	o := &ebiten.DrawImageOptions{Blend: ebiten.BlendLighter}
-	o.ColorScale.ScaleAlpha(float32(c.alpha))
-	c.img.DrawImage(g.layer, o)
+	// Only touch the part of the screen the light reaches.
+	x0, y0, x1, y1 := math.Inf(1), math.Inf(1), math.Inf(-1), math.Inf(-1)
+	for _, v := range g.verts {
+		x0, y0 = min(x0, float64(v.DstX)), min(y0, float64(v.DstY))
+		x1, y1 = max(x1, float64(v.DstX)), max(y1, float64(v.DstY))
+	}
+	r := image.Rect(int(x0)-1, int(y0)-1, int(x1)+2, int(y1)+2).Intersect(size)
+	if !r.Empty() {
+		part := g.layer.SubImage(r).(*ebiten.Image)
+		part.Clear()
+		part.DrawTrianglesShader32(g.verts, g.index, g.shader, &ebiten.DrawTrianglesShaderOptions{Blend: brightest})
+		o := &ebiten.DrawImageOptions{Blend: ebiten.BlendLighter}
+		o.GeoM.Translate(float64(r.Min.X), float64(r.Min.Y))
+		o.ColorScale.ScaleAlpha(float32(c.alpha))
+		c.img.DrawImage(part, o)
+	}
 	g.verts, g.index = g.verts[:0], g.index[:0]
 }

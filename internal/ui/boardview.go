@@ -41,6 +41,7 @@ type boardView struct {
 
 	x, y, size float64 // place on the canvas, and the size of a cell
 	glow       glow
+	layers     layers
 }
 
 func leanAngle(back bool) float64 {
@@ -245,18 +246,6 @@ func shade(a [3]float64) (color.NRGBA, float64) {
 	return color.NRGBA{uint8(rgb[0]), uint8(rgb[1]), uint8(rgb[2]), 255}, peak
 }
 
-func (v *boardView) draw(c *canvas) {
-	v.drawBench(c)
-	for i, p := range v.board.Cells {
-		v.drawMount(c, i, p)
-	}
-	v.drawLight(c)
-	for i, p := range v.board.Cells {
-		v.drawPiece(c, i, p)
-	}
-	v.drawFlare(c)
-}
-
 // benchPad is the rim around the cells, in cells.
 const benchPad = 0.22
 
@@ -421,6 +410,14 @@ func drawPips(c *canvas, m pt, s float64, col optics.Color, ink color.NRGBA) {
 	}
 }
 
+// wrongLight returns the light a crystal gets when that isn't its colour.
+func (v *boardView) wrongLight(i int) optics.Color {
+	if got := v.light[i].Received(); got != v.board.Cells[i].Color && v.arrived(i) {
+		return got
+	}
+	return optics.Dark
+}
+
 func hexagon(m pt, r float64) []pt {
 	out := make([]pt, 6)
 	for k := range out {
@@ -453,13 +450,20 @@ func (v *boardView) drawCrystal(c *canvas, i int, m pt, p optics.Piece) {
 	drawPips(c, m, s, p.Color, mix(mix(want, hex(0xFFFFFF), 0.65), mix(want, hex(0x000000), 0.72), lit))
 
 	// Light of the wrong colour is shown as a broken ring of what arrives.
-	got := v.light[i].Received()
-	if got != optics.Dark && got != p.Color && v.arrived(i) {
+	if got := v.wrongLight(i); got != optics.Dark {
 		for k := range 6 {
 			a := float64(k) * math.Pi / 3
 			c.arc(m.x, m.y, s*0.425, a+0.22, a+math.Pi/3-0.22, s*0.032, lightColors[got])
 		}
 	}
+}
+
+// pulse is the slow beat of a hint, from 0 to 1.
+func (v *boardView) pulse() float64 {
+	if v.calm {
+		return 0.5
+	}
+	return 0.5 + 0.5*math.Sin(v.tick*0.09)
 }
 
 // drawMarks draws the keyboard cursor and the hint around a cell.
@@ -472,10 +476,7 @@ func (v *boardView) drawMarks(c *canvas, i int, m pt) {
 		}
 	}
 	if v.hint == i {
-		pulse := 0.5
-		if !v.calm {
-			pulse = 0.5 + 0.5*math.Sin(v.tick*0.09)
-		}
+		pulse := v.pulse()
 		c.ring(m.x, m.y, s*(0.45+0.035*pulse), s*0.045, fade(chalk, 0.65+0.35*pulse))
 	}
 }

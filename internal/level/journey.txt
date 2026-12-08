@@ -1,0 +1,441 @@
+# Written by tools/levelgen. Change that, not this file.
+
+== First light | Turn the mirrors
+
+name: Good morning
+hint: Click the mirror to turn it, and send the light into the crystal.
+par: 1
+.. .. .. .. ..
+r> .. .. m/ ..
+.. .. .. .. ..
+.. .. .. *r ..
+.. .. .. .. ..
+
+name: Round the corner
+hint: The small number under the board is the fewest turns it can take.
+par: 2
+.. .. .. .. ..
+.. m\ .. .. *g
+.. .. .. .. ..
+.. m/ .. .. g<
+.. .. .. .. ..
+
+name: Through the keyhole
+par: 3
+.. .. .. .. ..
+.. .. m\ m\ g<
+.. .. .. .. ..
+.. m\ .. m\ ..
+.. *g .. ## ..
+
+name: Long way home
+par: 2
+.. .. .. .. ..
+.. m\ .. .. ..
+*r m/ .. .. ..
+## m/ m\ .. ..
+.. .. r^ .. ..
+
+name: Corridor
+par: 3
+.. .. .. .. ..
+.. ## m\ .. ..
+m\ *b .. .. ..
+m/ m/ .. .. ..
+b> m/ .. .. ..
+
+name: Two lamps
+par: 4
+rv .. .. .. ##
+m/ m/ .. .. ..
+.. .. ## .. ..
+.. m\ .. .. m/
+.. m/ .. *r m\
+
+name: Zigzag
+par: 4
+.. ## .. .. m\
+.. .. .. .. ..
+g> m/ *g m/ ##
+m/ m\ .. .. ..
+m/ .. .. m/ ..
+
+name: The usual suspects
+par: 4
+m\ m/ .. m/ m/ ..
+.. .. .. .. ## ##
+m/ m/ .. *g m\ m/
+.. .. .. .. .. ..
+.. .. ## .. .. *b
+g^ .. .. .. m/ b<
+
+== Where beams meet | Mix two colours into one
+
+name: Yellow
+hint: Red and green light make yellow. This crystal needs both.
+par: 2
+.. .. .. .. ..
+r> .. .. m/ ..
+.. .. .. .. ..
+.. m\ .. *y ..
+.. g^ .. .. ..
+
+name: Crossroads
+par: 2
+.. .. .. .. ..
+.. .. .. .. ..
+.. .. .. .. m/
+g> m\ .. m\ r<
+.. m/ .. *y ##
+
+name: Magenta
+par: 2
+.. bv *m .. m\
+m/ m/ m\ .. ..
+.. ## .. .. ..
+.. .. .. .. ..
+.. .. .. .. r^
+
+name: A quiet argument
+par: 3
+.. .. .. m\ m\
+.. .. .. .. ..
+m/ .. .. .. ..
+.. m\ .. .. *m
+r> m\ .. b^ ##
+
+name: Seaglass
+par: 5
+.. .. .. bv .. ..
+.. .. .. .. m\ ..
+.. .. m\ m\ .. ##
+.. .. m/ m/ .. ..
+## .. m\ *c .. ..
+.. .. g^ .. .. ..
+
+name: Both at once
+par: 5
+.. .. m\ *y m/ gv
+.. ## .. m\ m/ m\
+.. .. .. .. .. ..
+.. .. .. .. .. ..
+## .. m\ .. m\ ..
+.. .. r^ .. .. ..
+
+name: Rendezvous
+par: 5
+## .. .. .. m\ gv
+.. m\ .. m/ m\ m/
+.. m/ .. .. m\ ..
+.. m/ .. *c .. ..
+## .. .. .. .. ..
+.. b^ .. .. .. ..
+
+name: Three's company
+par: 6
+.. m\ .. gv .. m\ *g
+.. .. .. .. ## .. ##
+.. .. .. m\ .. m\ b<
+.. .. m/ .. *m .. m\
+.. .. .. .. .. .. ..
+.. .. .. m\ m\ m/ m\
+.. .. .. r^ .. ## ..
+
+== Half mirrors | Send light two ways at once
+
+name: Two ways
+hint: Half of the light bounces off a splitter, and half goes straight through.
+par: 1
+.. .. .. .. ..
+r> .. s/ .. *r
+.. .. .. .. ..
+.. .. .. .. ..
+.. .. *r .. ..
+
+name: Fork in the road
+par: 3
+*g m/ *g .. m/
+m/ .. .. .. ..
+g> s\ .. .. m/
+.. ## .. .. ..
+.. .. .. .. ..
+
+name: Echo
+par: 3
+.. .. m/ s\ b<
+.. .. .. .. ##
+.. .. .. .. ..
+*b .. .. m\ ..
+.. .. m/ *b m\
+
+name: Share and share alike
+par: 3
+.. .. gv .. ..
+.. .. s/ m\ ..
+.. m\ m/ .. ..
+.. *g m\ m/ *g
+.. .. ## .. ..
+
+name: Twins
+par: 4
+.. .. .. .. .. ..
+.. .. ## .. .. ..
+r> m\ .. .. m\ s\
+.. m/ .. s\ m\ ..
+m\ .. .. m/ *r ..
+.. ## .. .. .. *r
+
+name: Delta
+par: 4
+## .. .. .. .. m\
+.. ## .. .. *b ..
+.. .. .. m\ m\ m/
+.. .. .. .. s\ ..
+.. .. .. s/ m\ *b
+.. .. .. m\ .. b<
+
+name: Hall of mirrors
+par: 6
+.. m\ .. s\ .. r<
+.. .. ## .. .. *r
+m/ m/ .. .. .. m\
+.. *r .. .. m\ ..
+.. ## .. m/ s\ m/
+.. .. .. .. .. ..
+
+name: Split decision
+par: 5
+## .. bv .. .. .. m/
+.. s/ s/ .. .. .. ..
+m\ .. .. .. .. .. ..
+*b *m m/ .. m\ ## ..
+.. .. m\ s\ .. m/ ..
+m\ .. .. .. m\ m/ r<
+.. ## .. *r .. .. ..
+
+== Stained glass | Take a colour out of the light
+
+name: Only red
+hint: Coloured glass lets only its own colour through.
+par: 2
+.. .. .. .. ..
+y> .. s/ |r m/
+.. .. .. .. ..
+.. .. *y .. *r
+.. .. .. .. ..
+
+name: Rose window
+par: 3
+.. m\ .. .. ..
+.. .. m/ .. *w
+.. m\ s\ |r *r
+w> m\ .. .. ..
+.. .. ## .. ..
+
+name: Subtraction
+par: 3
+.. .. m\ m\ *r
+.. .. ## .. *r
+.. .. .. .. ..
+m/ .. |r s\ m\
+w^ .. .. .. ..
+
+name: Bottle green
+par: 5
+## *g *w .. ..
+.. m/ m/ m/ ..
+.. .. |g .. ..
+.. m\ m/ s/ w<
+.. .. .. .. ..
+
+name: Chapel
+par: 4
+.. .. .. .. m\ *b
+.. ## .. .. .. *w
+.. .. m/ m/ m/ m\
+.. .. .. |b .. ..
+.. .. ## .. .. ..
+.. .. .. m/ s/ w<
+
+name: Less is more
+par: 4
+.. .. .. .. .. ..
+.. m/ m/ .. .. m/
+w> s/ m/ .. .. ..
+.. .. ## .. .. ..
+*w m\ .. |r .. m\
+.. *r .. .. .. ##
+
+name: Lead and colour
+par: 5
+.. .. .. wv .. ..
+m\ m/ .. s\ |r m\
+.. m/ .. m\ .. m\
+.. .. .. .. ## ..
+.. .. m/ *r .. ..
+*w ## .. .. .. ..
+
+name: Evensong
+par: 5
+*r .. .. .. m\ .. ..
+## .. .. *y m/ s/ r<
+.. .. .. .. m\ M/ ..
+.. .. m\ |g m/ .. ..
+.. .. m/ s\ |g .. *g
+.. .. .. m\ .. .. ..
+.. m\ ## .. w^ .. ##
+
+== Newton's window | Break white light into colours
+
+name: Rainbow
+hint: In a prism, red turns left, green goes straight on and blue turns right.
+par: 2
+.. .. m\ .. *r
+.. .. .. .. ..
+w> .. pp .. *g
+.. .. .. .. ..
+.. .. m/ .. *b
+
+name: Woolsthorpe
+par: 2
+.. .. wv .. ..
+m\ pp m/ *r ..
+.. m\ m\ .. ..
+*g ## .. .. ..
+.. .. .. m\ ..
+
+name: Spectrum
+par: 2
+.. .. .. *r ..
+.. ## m\ m/ m\
+.. .. .. .. ..
+w> .. pp m\ ..
+.. .. .. m/ *g
+
+name: Left, right, straight on
+par: 3
+.. m/ .. .. ##
+.. .. .. m\ ..
+.. .. m/ .. *r
+.. m\ .. pp w<
+.. *g m/ m\ ..
+
+name: Soap bubble
+par: 3
+.. .. .. wv .. ..
+## m\ m\ .. .. ..
+.. .. .. .. .. ..
+*b m\ .. .. .. ..
+.. m/ m\ pp .. m\
+*g .. .. m\ ## ..
+
+name: Put it back together
+par: 4
+.. .. m\ m/ m\ ..
+.. .. .. m/ pp w<
+.. m/ .. .. m\ ..
+.. .. .. ## m\ ..
+.. .. *g .. .. ..
+.. *r ## .. .. ..
+
+name: Oil on water
+par: 5
+.. m\ .. .. .. ..
+.. ## m\ m/ .. ..
+.. .. pp .. m\ ..
+w> .. m\ m\ .. ..
+.. .. m\ .. m/ *b
+## .. .. .. *g ..
+
+name: Opticks
+par: 5
+.. .. .. .. *m .. ..
+## ## *y .. m\ m\ ..
+m/ .. pp M\ s\ pp w<
+.. .. m/ .. m\ .. ..
+b> .. .. m\ .. m\ ..
+m\ .. *b m\ .. .. ..
+.. .. .. ## .. .. ..
+
+== The whole bench | Everything together
+
+name: Warm up
+par: 5
+.. gv .. .. *b m/ ..
+.. .. .. m/ .. .. ..
+.. m/ m/ .. |b .. ..
+*g .. m\ .. pp s\ ..
+.. .. .. .. .. .. ..
+## .. *y .. m\ m\ ##
+.. .. .. .. w^ m\ ##
+
+name: Clockwork
+par: 6
+.. .. rv ## .. *y *b
+## m\ .. .. .. pp m/
+.. m/ m\ m/ .. .. ..
+.. .. m/ .. |g s/ w<
+.. m\ .. *g .. .. ..
+.. .. .. .. .. m/ ..
+.. .. .. .. ## .. ..
+
+name: Orrery
+par: 6
+m\ *m .. wv .. ## ..
+m/ .. s\ pp m/ .. ..
+.. m/ m/ |r .. *r ##
+.. .. .. .. .. .. ..
+.. m\ .. m/ m/ .. r<
+.. *r .. .. m/ .. ..
+.. .. .. .. .. .. ##
+
+name: Lighthouse
+par: 6
+.. .. .. wv m\ .. r<
+.. m/ .. pp .. .. ..
+.. *b ## .. .. .. ..
+## m/ .. .. .. .. m\
+.. m\ .. m\ .. .. ..
+m/ s\ .. |r m\ .. ..
+*y m/ .. *y .. .. ##
+
+name: Cabinet of wonders
+par: 6
+.. ## m/ .. m/ .. ..
+.. .. m\ .. pp |b w<
+m\ .. .. .. .. *g ##
+g> m/ .. .. .. .. ..
+## s/ .. *c m\ m/ ..
+.. m/ .. .. s\ .. m\
+.. .. .. .. m\ .. *g
+
+name: Northern lights
+par: 8
+wv .. .. .. ## rv ..
+.. .. .. m\ .. m\ ..
+.. .. .. .. .. .. ##
+.. .. *b m\ .. *m ..
+|b *b m\ s\ .. m\ ..
+m/ .. s/ pp .. .. ##
+.. m/ .. m\ .. m/ m/
+
+name: Masterpiece
+par: 8
+.. .. .. .. .. m\ ..
+.. m\ m\ ## m/ .. b<
+## s\ m\ *g |b *b ..
+.. pp s/ m/ m/ m\ ##
+.. .. .. .. .. m/ ..
+.. .. .. .. .. .. ..
+w> m\ .. m/ *c .. ..
+
+name: Good night
+par: 9
+.. .. .. .. ## .. .. ..
+## .. .. .. *g .. .. ..
+.. .. .. m/ m/ m/ .. ..
+g> s/ .. |r m/ s/ pp w<
+.. .. .. *y m/ .. m\ ..
+## .. m\ m/ .. .. m/ m\
+m/ *c m/ S\ m\ .. *r ..
+.. .. b^ .. .. ## .. ..

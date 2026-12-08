@@ -3,19 +3,17 @@ package sound
 import (
 	"encoding/binary"
 	"math"
-
-	"github.com/hajimehoshi/ebiten/v2/audio"
 )
 
 // Speaker plays the sounds through the computer's speakers.
 type Speaker struct {
-	ctx    *audio.Context
+	out    *output
 	clips  [count][][]byte
 	volume float64
 }
 
 func NewSpeaker() *Speaker {
-	s := &Speaker{ctx: audio.NewContext(Rate), volume: 1}
+	s := &Speaker{out: newOutput(), volume: 1}
 	for id := ID(0); id < count; id++ {
 		for _, buf := range render(id) {
 			s.clips[id] = append(s.clips[id], encode(buf))
@@ -40,9 +38,7 @@ func (s *Speaker) Play(id ID, step int) {
 	if s.volume <= 0 {
 		return
 	}
-	p := s.ctx.NewPlayerF32FromBytes(s.clips[id][step%len(s.clips[id])])
-	p.SetVolume(s.volume)
-	p.Play()
+	s.out.play(s.clips[id][step%len(s.clips[id])], s.volume)
 }
 
 // SetVolume sets how loud the sounds started from now on are, from 0 to 1.

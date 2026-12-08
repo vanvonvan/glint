@@ -13,7 +13,7 @@ VERSION ?= 1.0.0
 
 GOFILES = $(shell find . -name '*.go' -not -path './.*') go.mod go.sum internal/level/journey.txt internal/ui/light.kage
 
-.PHONY: help run build app install uninstall test e2e check levels screenshot art clean
+.PHONY: help run build app dist install uninstall test e2e check levels screenshot art clean
 
 help:
 	@echo "make run          play Glint without installing it"
@@ -21,7 +21,7 @@ help:
 	@echo "make uninstall    move it to the Trash; your progress is kept"
 	@echo "make test         run the tests"
 	@echo
-	@echo "For development: build, app, e2e, check, levels, screenshot, art, clean"
+	@echo "For development: build, app, dist, e2e, check, levels, screenshot, art, clean"
 
 run: build/glint
 	./build/glint
@@ -36,16 +36,13 @@ build/glint: $(GOFILES)
 # Build Glint.app: the program, its icon in every size, and a local signature.
 app: build/glint
 	@[ "$$(uname)" = Darwin ] || { echo "Glint.app is for macOS. On Linux, use: make run"; exit 1; }
-	@mkdir -p build/Glint.app/Contents/MacOS build/Glint.app/Contents/Resources build/glint.iconset
-	@for s in 16 32 128 256 512; do \
-		sips -z $$s $$s assets/icon.png --out build/glint.iconset/icon_$${s}x$${s}.png >/dev/null && \
-		sips -z $$((s*2)) $$((s*2)) assets/icon.png --out build/glint.iconset/icon_$${s}x$${s}@2x.png >/dev/null || exit 1; \
-	done
-	@iconutil -c icns build/glint.iconset -o build/Glint.app/Contents/Resources/glint.icns
-	@cp build/glint build/Glint.app/Contents/MacOS/glint
-	@sed 's/@VERSION@/$(VERSION)/g' packaging/Info.plist > build/Glint.app/Contents/Info.plist
-	@codesign --force --sign - build/Glint.app
+	@packaging/app.sh build/glint $(VERSION) build/Glint.app
 	@echo "Built build/Glint.app"
+
+# Make the downloads for a release in dist/VERSION: a Mac app for Apple Silicon
+# and Intel, and Linux programs for x86-64 and ARM. Runs on macOS.
+dist:
+	packaging/dist.sh $(VERSION)
 
 # Safe to run again: it updates the installed app and leaves progress alone.
 install: app

@@ -92,3 +92,11 @@ func TestVolumeIsLimited(t *testing.T) {
 	s.SetVolume(0)
 	s.Play(Turn, 0) // silent, so it must not need a sound device
 }
+
+func TestNoSoundDevice(t *testing.T) {
+	s := &Speaker{out: &output{}, volume: 1}
+	for id := ID(0); id < count; id++ {
+		s.clips[id] = [][]byte{encode([]float64{0.5})}
+		s.Play(id, 3) // must be silent, not fail
+	}
+}

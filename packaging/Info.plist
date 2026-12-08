@@ -11,6 +11,7 @@
 	<key>CFBundleShortVersionString</key><string>@VERSION@</string>
 	<key>CFBundleVersion</key><string>@VERSION@</string>
 	<key>LSApplicationCategoryType</key><string>public.app-category.puzzle-games</string>
+	<key>LSMinimumSystemVersion</key><string>13.0</string>
 	<key>NSHighResolutionCapable</key><true/>
 	<key>NSHumanReadableCopyright</key><string>GPL-2.0-or-later</string>
 </dict>

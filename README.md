@@ -11,7 +11,7 @@
 <p align="center">
   <img alt="Go 1.27" src="https://img.shields.io/badge/Go-1.27-4fe3f0">
   <img alt="Ebitengine 2.10" src="https://img.shields.io/badge/Ebitengine-2.10-ffd23f">
-  <img alt="macOS" src="https://img.shields.io/badge/macOS-Apple%20Silicon-f25cd0">
+  <img alt="macOS and Linux" src="https://img.shields.io/badge/macOS%20%7C%20Linux-ready%20to%20run-f25cd0">
   <img alt="48 levels, a daily puzzle and endless mode" src="https://img.shields.io/badge/Puzzles-48%20%2B%20daily%20%2B%20endless-3ddc6b">
   <img alt="License GPL-2.0-or-later" src="https://img.shields.io/badge/License-GPL--2.0--or--later-blue">
 </p>
@@ -51,24 +51,49 @@
   a setting for reduced motion, and everything works from the keyboard.
 - 🖥️ **Sharp at any size**, from a small window to a full ultrawide screen.
 
-## Requirements
+## Download
 
-- macOS on Apple Silicon. That is what Glint is tested on.
-- [Go](https://go.dev/dl) 1.27 or newer to build it (`brew install go`)
-- Apple's command line tools, for `make` (`xcode-select --install`)
+Get the file for your computer from the [latest release](https://github.com/vanvonvan/glint/releases/latest).
+There is nothing else to install.
 
-The engine also supports Intel Macs and Linux, and `make run` may well work there, but neither has
-been tested. Linux needs a C compiler and
-[a few libraries](https://ebitengine.org/en/documents/install.html?os=linux).
+| Computer | File |
+|---|---|
+| Mac, Apple Silicon or Intel, macOS 13 or newer | `Glint-…-macos.zip` |
+| Linux, most PCs | `Glint-…-linux-x86_64.tar.gz` |
+| Linux on ARM | `Glint-…-linux-arm64.tar.gz` |
 
-## Install
+**On a Mac**
+
+1. Double-click the zip, and drag **Glint** to your Applications folder.
+2. Open it. The first time, macOS says it can't check the app, because it isn't registered with Apple.
+   Click **Done**.
+3. Open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway** next to Glint. You
+   only do this once.
+
+**On Linux**
+
+```sh
+tar xzf Glint-*-linux-*.tar.gz
+cd Glint-*-linux-*/
+./glint
+```
+
+Glint needs a desktop with OpenGL, which nearly all have. Without working sound it plays silently.
+
+<sub>Tested on an Apple Silicon Mac, with the Intel version run through Rosetta, and on Debian 13 in a virtual
+machine.</sub>
+
+## Build it yourself
+
+You need [Go](https://go.dev/dl) 1.27 or newer and `make`. On a Mac, `brew install go` and
+`xcode-select --install` provide them.
 
 ```sh
 git clone https://github.com/vanvonvan/glint.git
 cd glint
 
 make run                              # play without installing
-make install                          # put Glint.app in /Applications
+make install                          # put Glint.app in /Applications (macOS)
 make install APPDIR=~/Applications    # or somewhere else
 ```
 
@@ -103,12 +128,10 @@ Solve a puzzle in the fewest possible turns for three stars, or within three tur
 
 ## Uninstall
 
-```sh
-make uninstall
-```
+On a Mac, drag Glint from Applications to the Trash, or run `make uninstall`. On Linux, delete the folder.
 
-This moves Glint.app to the Trash. If you installed it with `APPDIR`, pass the same one. Your progress
-stays in `~/Library/Application Support/Glint`; delete that folder to forget it.
+Your progress stays in `~/Library/Application Support/Glint` on a Mac and `~/.config/Glint` on Linux.
+Delete that folder to forget it.
 
 ## How it works
 
@@ -138,6 +161,7 @@ make test         # rules, solver, generator, progress, sound, and the whole jou
 make e2e          # start the finished program and play it with real clicks and keys
 make check        # formatting, vet, tests with the race detector, and the level file
 make levels       # generate the journey again after changing tools/levelgen
+make dist         # make the downloads for a release (on macOS)
 make screenshot   # take the README's pictures again
 make art          # paint the icon, banner and social preview
 ```
@@ -156,7 +180,7 @@ internal/store       saved progress and settings
 internal/sound       the synthesiser
 internal/ui          drawing, animation, screens and input
 tools/               level generator, screenshots and art, end-to-end test
-packaging/           what macOS needs to know about the app
+packaging/           scripts that make the Mac app and the downloads
 assets/              README art and the app icon
 ```
 
